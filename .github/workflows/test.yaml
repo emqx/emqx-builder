@@ -165,10 +165,8 @@ jobs:
           EMQTT_BENCH_VERSION=${{ startsWith(matrix.otp, '24') && '0.4.5' || '' }}
         file: ./Dockerfile
         context: .
-    - name: All OTP Image (Rust Toolchain should be installed)
-      run: |
-        docker run --rm test-image:latest bash -c 'rustup toolchain list' | \
-          grep "1.88.0"
+    - name: Check the default Rust compiler
+      run: docker run --rm test-image:latest rustc --version | grep -F 'rustc 1.98.1 '
     - name: Clean up cache directory
       if: ${{ always() && env.BUILDX_CACHE_DIR != '' }}
       run: sudo rm -rf -- "${BUILDX_CACHE_DIR:?}"

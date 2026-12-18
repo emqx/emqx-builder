@@ -7,7 +7,7 @@ ENV ERL_AFLAGS="-kernel shell_history enabled"
 ARG BUILD_WITHOUT_QUIC=false
 ARG OTP_VERSION=28.5.0.7-10
 ARG ELIXIR_VERSION=1.19.1
-ARG RUST_VERSION=1.88.0
+ARG RUST_VERSION=1.98.1
 
 COPY get-otp.sh get-zsh.sh get-elixir.sh get-rust.sh get-emqtt-bench.sh /
 
